@@ -6,7 +6,7 @@ export default function TemplatePreviewScreen() {
   const { theme } = useTheme();
   return (
     <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
-      <Text style={[styles.text, { color: theme.colors.text }]}>TemplatePreviewScreen</Text>
+      <Text style={[styles.text, { color: theme.colors.text }]}>Preview</Text>
     </View>
   );
 }

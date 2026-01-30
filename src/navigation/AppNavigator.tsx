@@ -4,16 +4,12 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import HomeScreen from '../screens/HomeScreen';
-import ProjectListScreen from '../screens/ProjectListScreen';
-import ProjectEditorScreen from '../screens/ProjectEditorScreen';
-import TemplateSelectorScreen from '../screens/TemplateSelectorScreen';
-import TemplatePreviewScreen from '../screens/TemplatePreviewScreen';
-import GenieAssistantScreen from '../screens/GenieAssistantScreen';
-import AssetLibraryScreen from '../screens/AssetLibraryScreen';
-import MarketingDashboardScreen from '../screens/MarketingDashboardScreen';
-import VREditorScreen from '../screens/VREditorScreen';
-import SettingsScreen from '../screens/SettingsScreen';
-import PublishScreen from '../screens/PublishScreen';
+import OccasionSelectionScreen from '../screens/OccasionSelectionScreen';
+import PersonalizationScreen from '../screens/PersonalizationScreen';
+import StyleSelectionScreen from '../screens/StyleSelectionScreen';
+import PreviewConfirmationScreen from '../screens/PreviewConfirmationScreen';
+import DeliveryCompletionScreen from '../screens/DeliveryCompletionScreen';
+import HowItWorksScreen from '../screens/HowItWorksScreen';
 
 import { RootStackParamList } from '../types';
 
@@ -31,14 +27,8 @@ function MainTabs() {
             case 'Home':
               iconName = focused ? 'home' : 'home-outline';
               break;
-            case 'Projects':
-              iconName = focused ? 'folder' : 'folder-outline';
-              break;
-            case 'Templates':
-              iconName = focused ? 'view-grid' : 'view-grid-outline';
-              break;
-            case 'Genie':
-              iconName = focused ? 'robot' : 'robot-outline';
+            case 'Create':
+              iconName = focused ? 'gift' : 'gift-outline';
               break;
             default:
               iconName = 'help-circle-outline';
@@ -52,9 +42,11 @@ function MainTabs() {
       })}
     >
       <Tab.Screen name="Home" component={HomeScreen} />
-      <Tab.Screen name="Projects" component={ProjectListScreen} />
-      <Tab.Screen name="Templates" component={TemplateSelectorScreen} />
-      <Tab.Screen name="Genie" component={GenieAssistantScreen} />
+      <Tab.Screen
+        name="Create"
+        component={OccasionSelectionScreen}
+        options={{ tabBarLabel: 'Create' }}
+      />
     </Tab.Navigator>
   );
 }
@@ -77,40 +69,35 @@ export default function AppNavigator() {
         component={MainTabs} 
         options={{ headerShown: false }}
       />
-      <Stack.Screen 
-        name="ProjectEditor" 
-        component={ProjectEditorScreen}
-        options={{ title: 'Project Editor' }}
+      <Stack.Screen
+        name="HowItWorks"
+        component={HowItWorksScreen}
+        options={{ title: 'How It Works' }}
       />
-      <Stack.Screen 
-        name="TemplatePreview" 
-        component={TemplatePreviewScreen}
-        options={{ title: 'Template Preview' }}
+      <Stack.Screen
+        name="Occasion"
+        component={OccasionSelectionScreen}
+        options={{ title: 'Occasion' }}
       />
-      <Stack.Screen 
-        name="AssetLibrary" 
-        component={AssetLibraryScreen}
-        options={{ title: 'Asset Library' }}
+      <Stack.Screen
+        name="Personalize"
+        component={PersonalizationScreen}
+        options={{ title: 'Personalize' }}
       />
-      <Stack.Screen 
-        name="MarketingDashboard" 
-        component={MarketingDashboardScreen}
-        options={{ title: 'Marketing Dashboard' }}
+      <Stack.Screen
+        name="Style"
+        component={StyleSelectionScreen}
+        options={{ title: 'Style & Play' }}
       />
-      <Stack.Screen 
-        name="VREditor" 
-        component={VREditorScreen}
-        options={{ title: 'VR Editor' }}
+      <Stack.Screen
+        name="Preview"
+        component={PreviewConfirmationScreen}
+        options={{ title: 'Preview' }}
       />
-      <Stack.Screen 
-        name="Publish" 
-        component={PublishScreen}
-        options={{ title: 'Publish Game' }}
-      />
-      <Stack.Screen 
-        name="Settings" 
-        component={SettingsScreen}
-        options={{ title: 'Settings' }}
+      <Stack.Screen
+        name="Delivery"
+        component={DeliveryCompletionScreen}
+        options={{ title: 'Delivery' }}
       />
     </Stack.Navigator>
   );

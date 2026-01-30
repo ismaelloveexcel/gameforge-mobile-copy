@@ -100,6 +100,7 @@ npm run web
 - [Marketing Automation](docs/MARKETING.md)
 - [VR Development](docs/VR_GUIDE.md)
 - [API Reference](docs/API.md)
+- [Agent Pipeline Backend](docs/AGENT_PIPELINE.md)
 
 ### Deployment Guides 🚀
 - [**GitHub Actions Automated Deployment**](docs/GITHUB_ACTIONS_DEPLOYMENT.md) - CI/CD with GitHub Actions ⭐ **NEW!**

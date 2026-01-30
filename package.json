@@ -14,6 +14,7 @@
     "build:web": "npx expo export -p web --output-dir web-build",
     "build:ios": "echo 'Deprecated: Use EAS Build instead - npm run eas:build:ios'",
     "build:android": "echo 'Deprecated: Use EAS Build instead - npm run eas:build:android'",
+    "backend:start": "node backend/index.js",
     "deploy:vercel": "npm run build:web && vercel --prod",
     "deploy:netlify": "npm run build:web && netlify deploy --prod --dir=web-build",
     "deploy:firebase": "npm run build:web && firebase deploy",

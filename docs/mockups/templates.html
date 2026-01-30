@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play Style Mock</title>
+  <style>
+    :root {
+      --bg: #0f111a;
+      --card: #171a2b;
+      --text: #f8fafc;
+      --muted: rgba(248, 250, 252, 0.7);
+      --primary: #6366f1;
+      --secondary: #8b5cf6;
+      --accent: #ec4899;
+      --success: #10b981;
+      --warning: #f59e0b;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: "Inter", "Segoe UI", sans-serif;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .frame {
+      width: 390px;
+      margin: 32px auto;
+      background: var(--bg);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    .hero {
+      padding: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+    }
+    .hero-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .hero-button {
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .chips {
+      display: flex;
+      gap: 8px;
+      padding: 16px;
+      overflow-x: auto;
+    }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .chip.active {
+      background: var(--primary);
+    }
+    .list {
+      padding: 16px;
+      display: grid;
+      gap: 16px;
+    }
+    .template {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+    .accent-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .accent {
+      display: inline-flex;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.2);
+      color: #c7d2fe;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .difficulty {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .template h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+    .template p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .features {
+      display: grid;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .cta {
+      background: var(--primary);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="hero">
+      <div class="hero-header">
+        <div class="badge">💎 Curated formats</div>
+        <div class="hero-button">Start a gift</div>
+      </div>
+      <h1>Choose your play style</h1>
+      <p>Pick a format that feels right, then personalize the story and tone.</p>
+    </div>
+
+    <div class="chips">
+      <div class="chip active">All</div>
+      <div class="chip">Puzzle</div>
+      <div class="chip">Action</div>
+      <div class="chip">Strategy</div>
+      <div class="chip">Racing</div>
+      <div class="chip">Educational</div>
+      <div class="chip">VR</div>
+    </div>
+
+    <div class="list">
+      <div class="template">
+        <div class="accent-row">
+          <div class="accent">PIX I</div>
+          <div class="difficulty">beginner</div>
+        </div>
+        <h3>Puzzle Match-3</h3>
+        <p>Classic match-three puzzle mechanics with cascading gems.</p>
+        <div class="features">
+          <div>✅ Grid-based gameplay</div>
+          <div>✅ Match detection</div>
+          <div>✅ Power-ups</div>
+        </div>
+        <div class="footer">
+          <div class="meta">✨ 4 features included</div>
+          <div class="cta">Choose style</div>
+        </div>
+      </div>
+
+      <div class="template">
+        <div class="accent-row">
+          <div class="accent">BABYLON</div>
+          <div class="difficulty" style="background: rgba(245, 59, 94, 0.2); color: #fda4af;">advanced</div>
+        </div>
+        <h3>Racing Game</h3>
+        <p>3D racing game with tracks, vehicles, and lap timing.</p>
+        <div class="features">
+          <div>✅ 3D graphics</div>
+          <div>✅ Vehicle physics</div>
+          <div>✅ Track design</div>
+        </div>
+        <div class="footer">
+          <div class="meta">✨ 4 features included</div>
+          <div class="cta">Choose style</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
