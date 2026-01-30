@@ -5,10 +5,10 @@ import {
   StyleSheet,
   ScrollView,
   TouchableOpacity,
-  Image,
   Dimensions,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import LinearGradient from 'react-native-linear-gradient';
 import { useTheme } from '../contexts/ThemeContext';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -52,13 +52,31 @@ export default function TemplateSelectorScreen() {
 
   return (
     <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
-      {/* Header */}
-      <View style={styles.header}>
-        <Text style={[styles.title, { color: theme.colors.text }]}>Game Templates</Text>
-        <Text style={[styles.subtitle, { color: theme.colors.text + '80' }]}>
-          Choose from 15 complete templates
+      {/* Hero */}
+      <LinearGradient
+        colors={[theme.colors.primary, theme.colors.secondary]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={styles.heroCard}
+      >
+        <View style={styles.heroHeader}>
+          <View style={styles.heroBadge}>
+            <Icon name="diamond-stone" size={14} color="#fff" />
+            <Text style={styles.heroBadgeText}>Curated formats</Text>
+          </View>
+          <TouchableOpacity
+            style={styles.heroButton}
+            onPress={() => navigation.navigate('Occasion')}
+          >
+            <Icon name="sparkles" size={16} color="#fff" />
+            <Text style={styles.heroButtonText}>Start a gift</Text>
+          </TouchableOpacity>
+        </View>
+        <Text style={styles.heroTitle}>Choose your play style</Text>
+        <Text style={styles.heroSubtitle}>
+          Pick a format that feels right, then personalize the story and tone.
         </Text>
-      </View>
+      </LinearGradient>
 
       {/* Category Filter */}
       <ScrollView
@@ -67,33 +85,30 @@ export default function TemplateSelectorScreen() {
         style={styles.categoryScroll}
         contentContainerStyle={styles.categoryContainer}
       >
-        {categories.map(category => (
-          <TouchableOpacity
-            key={category}
-            style={[
-              styles.categoryChip,
-              {
-                backgroundColor: selectedCategory === category
-                  ? theme.colors.primary
-                  : theme.colors.card,
-              },
-            ]}
-            onPress={() => setSelectedCategory(category)}
-          >
-            <Text
+        {categories.map(category => {
+          const isSelected = selectedCategory === category;
+          return (
+            <TouchableOpacity
+              key={category}
               style={[
-                styles.categoryText,
+                styles.categoryChip,
                 {
-                  color: selectedCategory === category
-                    ? '#fff'
-                    : theme.colors.text,
+                  backgroundColor: isSelected ? theme.colors.primary : theme.colors.card,
                 },
               ]}
+              onPress={() => setSelectedCategory(category)}
             >
-              {category.charAt(0).toUpperCase() + category.slice(1)}
-            </Text>
-          </TouchableOpacity>
-        ))}
+              <Text
+                style={[
+                  styles.categoryText,
+                  { color: isSelected ? '#fff' : theme.colors.text },
+                ]}
+              >
+                {category.charAt(0).toUpperCase() + category.slice(1)}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
       </ScrollView>
 
       {/* Templates Grid */}
@@ -104,15 +119,11 @@ export default function TemplateSelectorScreen() {
             style={[styles.templateCard, { backgroundColor: theme.colors.card }]}
             onPress={() => navigation.navigate('TemplatePreview', { templateId: template.id })}
           >
-            <View style={styles.cardHeader}>
-              <View style={styles.cardTitleRow}>
-                <Icon
-                  name={getEngineIcon(template.engine)}
-                  size={24}
-                  color={theme.colors.primary}
-                />
-                <Text style={[styles.templateName, { color: theme.colors.text }]}>
-                  {template.name}
+            <View style={styles.templateAccentRow}>
+              <View style={[styles.templateAccent, { backgroundColor: theme.colors.primary + '20' }]}>
+                <Icon name={getEngineIcon(template.engine)} size={18} color={theme.colors.primary} />
+                <Text style={[styles.templateAccentText, { color: theme.colors.primary }]}>
+                  {template.engine.toUpperCase()}
                 </Text>
               </View>
               <View
@@ -128,6 +139,13 @@ export default function TemplateSelectorScreen() {
                   ]}
                 >
                   {template.difficulty}
+                </Text>
+              </View>
+            </View>
+            <View style={styles.cardHeader}>
+              <View style={styles.cardTitleRow}>
+                <Text style={[styles.templateName, { color: theme.colors.text }]}>
+                  {template.name}
                 </Text>
               </View>
             </View>
@@ -148,16 +166,17 @@ export default function TemplateSelectorScreen() {
             </View>
 
             <View style={styles.cardFooter}>
-              <View style={styles.engineBadge}>
-                <Text style={[styles.engineText, { color: theme.colors.text + '80' }]}>
-                  {template.engine.toUpperCase()}
+              <View style={styles.templateMeta}>
+                <Icon name="sparkles" size={14} color={theme.colors.accent} />
+                <Text style={[styles.templateMetaText, { color: theme.colors.text + '80' }]}>
+                  {template.features.length} features included
                 </Text>
               </View>
               <TouchableOpacity
                 style={[styles.useButton, { backgroundColor: theme.colors.primary }]}
-                onPress={() => navigation.navigate('TemplatePreview', { templateId: template.id })}
+                onPress={() => navigation.navigate('Occasion')}
               >
-                <Text style={styles.useButtonText}>Use Template</Text>
+                <Text style={styles.useButtonText}>Choose style</Text>
                 <Icon name="arrow-right" size={16} color="#fff" />
               </TouchableOpacity>
             </View>
@@ -172,17 +191,56 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  header: {
+  heroCard: {
+    margin: 16,
     padding: 20,
-    paddingTop: 60,
+    borderRadius: 20,
   },
-  title: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    marginBottom: 4,
+  heroHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 16,
   },
-  subtitle: {
+  heroBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 999,
+    backgroundColor: 'rgba(255,255,255,0.2)',
+  },
+  heroBadgeText: {
+    color: '#fff',
+    fontSize: 12,
+    fontWeight: '600',
+    marginLeft: 6,
+  },
+  heroButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.5)',
+  },
+  heroButtonText: {
+    color: '#fff',
+    fontSize: 12,
+    fontWeight: '600',
+    marginLeft: 6,
+  },
+  heroTitle: {
+    fontSize: 24,
+    fontWeight: '700',
+    color: '#fff',
+    marginBottom: 8,
+  },
+  heroSubtitle: {
     fontSize: 14,
+    lineHeight: 20,
+    color: 'rgba(255,255,255,0.9)',
   },
   categoryScroll: {
     maxHeight: 50,
@@ -210,6 +268,24 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 16,
   },
+  templateAccentRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  templateAccent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 999,
+  },
+  templateAccentText: {
+    fontSize: 11,
+    fontWeight: '700',
+    marginLeft: 6,
+  },
   cardHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -224,7 +300,6 @@ const styles = StyleSheet.create({
   templateName: {
     fontSize: 18,
     fontWeight: 'bold',
-    marginLeft: 12,
     flex: 1,
   },
   difficultyBadge: {
@@ -258,14 +333,13 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  engineBadge: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 8,
+  templateMeta: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
-  engineText: {
+  templateMetaText: {
     fontSize: 12,
-    fontWeight: '600',
+    marginLeft: 6,
   },
   useButton: {
     flexDirection: 'row',

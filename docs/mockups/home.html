@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameForge Home Mock</title>
+  <style>
+    :root {
+      --bg: #0f111a;
+      --card: #171a2b;
+      --text: #f8fafc;
+      --muted: rgba(248, 250, 252, 0.7);
+      --primary: #6366f1;
+      --secondary: #8b5cf6;
+      --accent: #ec4899;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: "Inter", "Segoe UI", sans-serif;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .frame {
+      width: 390px;
+      margin: 32px auto;
+      background: var(--bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    .hero {
+      padding: 24px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .hero h1 {
+      margin: 16px 0 8px;
+      font-size: 28px;
+    }
+    .hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .cta-primary {
+      background: #fff;
+      color: #111827;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+    }
+    .cta-secondary {
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+    }
+    .section {
+      padding: 20px;
+    }
+    .section h2 {
+      font-size: 18px;
+      margin: 0 0 12px;
+    }
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .action-card {
+      background: var(--card);
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      text-align: center;
+    }
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .experience-card {
+      background: var(--card);
+      padding: 14px;
+      border-radius: 14px;
+    }
+    .experience-card h3 {
+      margin: 8px 0 6px;
+      font-size: 14px;
+    }
+    .experience-card p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .steps {
+      background: var(--card);
+      padding: 14px;
+      border-radius: 16px;
+      display: grid;
+      gap: 12px;
+    }
+    .step {
+      display: flex;
+      gap: 10px;
+    }
+    .step span {
+      width: 26px;
+      height: 26px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .step h4 {
+      margin: 0;
+      font-size: 13px;
+    }
+    .step p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .feature-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .spotlight {
+      background: linear-gradient(135deg, rgba(99,102,241,0.9), rgba(236,72,153,0.9));
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+    }
+    .spotlight-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .spotlight-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .spotlight-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.2);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .spotlight-text {
+      font-size: 14px;
+      line-height: 1.5;
+      color: rgba(255,255,255,0.9);
+    }
+    .spotlight-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+      text-align: center;
+    }
+    .spotlight-metric strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .spotlight-metric span {
+      font-size: 11px;
+      opacity: 0.85;
+    }
+    .moment-row {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 210px;
+      gap: 12px;
+      overflow-x: auto;
+    }
+    .moment {
+      border-radius: 20px;
+      padding: 16px;
+      color: #fff;
+    }
+    .moment h4 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+    .moment p {
+      margin: 0 0 12px;
+      font-size: 12px;
+      opacity: 0.85;
+    }
+    .moment-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.2);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .stat {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat strong {
+      font-size: 20px;
+      color: var(--primary);
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="hero">
+      <div class="badge">✨ A gift made just for them</div>
+      <h1>GameForge Gifts</h1>
+      <p>Create a playable gift made just for them. A small game. A big moment.</p>
+      <div class="cta-row">
+        <div class="cta-primary">Create a Game</div>
+        <div class="cta-secondary">See how it works</div>
+      </div>
+    </div>
+
+    <section class="section">
+      <h2>Your path</h2>
+      <div class="feature-card"><span>How it works</span><span>➡️</span></div>
+      <div class="feature-card"><span>Occasions</span><span>➡️</span></div>
+      <div class="feature-card"><span>Style & play</span><span>➡️</span></div>
+    </section>
+
+    <section class="section">
+      <h2>Spotlight</h2>
+      <div class="spotlight">
+        <div class="spotlight-header">
+          <div class="spotlight-title">Signature Experience</div>
+          <div class="spotlight-badge">✨ Featured</div>
+        </div>
+        <div class="spotlight-text">
+          A heartfelt gift with a playful twist, ready to share in minutes.
+        </div>
+        <div class="spotlight-metrics">
+          <div class="spotlight-metric"><strong>15</strong><span>Formats</span></div>
+          <div class="spotlight-metric"><strong>8</strong><span>Occasions</span></div>
+          <div class="spotlight-metric"><strong>6</strong><span>Gift styles</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Ready to begin</h2>
+      <div class="quick-actions">
+        <div class="action-card">Start a gift</div>
+        <div class="action-card">Personalize</div>
+        <div class="action-card">Preview</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Signature moments</h2>
+      <div class="moment-row">
+        <div class="moment" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+          <h4>Birthday Surprise</h4>
+          <p>A playful quest with custom art.</p>
+          <div class="moment-tag">✨ Ready to share</div>
+        </div>
+        <div class="moment" style="background: linear-gradient(135deg, #8b5cf6, #ec4899);">
+          <h4>Anniversary Quest</h4>
+          <p>A story-driven journey to share.</p>
+          <div class="moment-tag">✨ Ready to share</div>
+        </div>
+        <div class="moment" style="background: linear-gradient(135deg, #ec4899, #6366f1);">
+          <h4>Launch Moment</h4>
+          <p>Turn a release into a mini game.</p>
+          <div class="moment-tag">✨ Ready to share</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

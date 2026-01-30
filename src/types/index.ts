@@ -2,6 +2,12 @@
 export type RootStackParamList = {
   MainTabs: undefined;
   Home: undefined;
+  Create: undefined;
+  Occasion: undefined;
+  Personalize: undefined;
+  Style: undefined;
+  Preview: undefined;
+  Delivery: undefined;
   Projects: undefined;
   ProjectList: undefined;
   ProjectEditor: { projectId: string };
@@ -10,6 +16,7 @@ export type RootStackParamList = {
   TemplatePreview: { templateId: string };
   Genie: undefined;
   GenieAssistant: { projectId?: string };
+  HowItWorks: undefined;
   AssetLibrary: { projectId?: string };
   MarketingDashboard: { projectId: string };
   VREditor: { projectId: string };
